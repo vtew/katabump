@@ -1,0 +1,17 @@
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+      - run: npm i
+      - run: npx patchright install --with-deps chromium
+      - env:
+          EMAIL: ${{ secrets.EMAIL }}
+          PASSWORD: ${{ secrets.PASSWORD }}
+          SECRET: ${{ secrets.SECRET }}
+        run: xvfb-run node index.js
