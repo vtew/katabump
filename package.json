@@ -1,0 +1,7 @@
+{
+  "type": "module",
+  "dependencies": {
+    "patchright": "^1.66.1",
+    "otplib": "^13.6.0"
+  }
+}
